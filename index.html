@@ -1,0 +1,146 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101a33"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="شید">
+<link rel="apple-touch-icon" id="ai"><link rel="manifest" href="manifest.json"><title>شید | نوبت‌دهی</title>
+<style>
+:root{--bg:#15181e;--c:#1e232b;--c2:#2b313b;--iv:#e8eaee;--m:#8b94a3;--blue:#6ea8d9;--br:#d2b072;--ok:#4fae8a;--red:#c9575b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--iv);font:15px Vazirmatn,Tahoma,system-ui,sans-serif;padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--c2)}
+.logo{font-size:24px;font-weight:700}.logo small{display:block;font-size:11px;font-weight:400;color:var(--m)}
+.ic{background:var(--c);min-width:38px;height:38px;padding:0 12px;border-radius:8px;font-size:14px}
+#v{padding:14px 14px 0;max-width:640px;margin:auto}
+.dn{display:flex;align-items:center;gap:8px;margin-bottom:12px}.dn .ic{flex:none;font-size:18px}
+.dn div{flex:1;text-align:center}.dn b{font-size:17px;display:block}.dn small{color:var(--m)}
+.tb{background:var(--c2);border-radius:8px;padding:4px 12px;font-size:13px;margin-top:4px}
+.st{display:flex;gap:8px;margin-bottom:14px}.st div{flex:1;background:var(--c);border-radius:10px;padding:9px;text-align:center}
+.st b{display:block;font-size:16px}.st small{color:var(--m);font-size:11px}.st .inc b{color:var(--br)}
+.s{display:flex;align-items:center;gap:10px;background:var(--c);border-radius:10px;padding:10px 12px;margin-bottom:7px;border-inline-start:3px solid var(--c2)}
+.s>b{width:50px;font-size:15px;flex:none;font-weight:600}.s.free{background:transparent;border:1px solid var(--c2);color:var(--m);justify-content:space-between;cursor:pointer}
+.s.wait{border-inline-start-color:var(--blue)}.s.came{border-inline-start-color:var(--ok)}.s.no{border-inline-start-color:var(--red);opacity:.6}
+.i{flex:1;min-width:0}.i strong{display:block;font-weight:600}.i small{color:var(--m)}.i em{display:block;color:var(--br);font-style:normal;font-size:13px}
+.bt{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:180px}
+.bt button,.bt a{background:var(--c2);border-radius:7px;padding:6px 10px;font-size:13px;color:var(--iv);text-decoration:none}
+.bt .on.a{background:var(--ok);color:#06251a}.bt .on.n{background:var(--red);color:#fff}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cal i{font-style:normal;color:var(--m);text-align:center;font-size:12px;padding:4px 0}
+.cal button{aspect-ratio:1;background:var(--c);border-radius:8px;position:relative;font-size:15px}
+.cal button.t{outline:1.5px solid var(--br)}.cal button u{position:absolute;bottom:3px;left:0;right:0;text-decoration:none;font-size:10px;color:var(--blue);font-weight:700}
+.cal button.h{background:var(--c2)}.cal button.f{color:var(--red)}
+h4{margin:20px 0 8px;color:var(--m);font-weight:500}
+.q{width:100%;background:var(--c);border:1px solid var(--c2);border-radius:8px;padding:11px 12px;margin-bottom:8px}textarea.q{resize:vertical;line-height:1.8}
+.q:focus{outline:none;border-color:var(--blue)}
+.pri{width:100%;background:var(--blue);color:#0d1b2a;font-weight:700;border-radius:9px;padding:12px;margin-top:6px}.sec{width:100%;background:var(--c2);border-radius:9px;padding:11px;margin-top:8px}
+details{background:var(--c);border-radius:10px;padding:10px 12px;margin-bottom:10px}summary{cursor:pointer;color:var(--iv)}details small{color:var(--m);line-height:1.9;display:block;margin-bottom:6px}
+nav{position:fixed;bottom:0;inset-inline:0;display:flex;background:var(--c);padding:0 6px env(safe-area-inset-bottom);border-top:1px solid var(--c2)}
+nav button{flex:1;background:none;color:var(--m);padding:14px 0;font-size:14px;border-top:2px solid transparent}nav .on{color:var(--br);border-top-color:var(--br)}
+#m{position:fixed;inset:0;background:#000a;z-index:20;display:none;align-items:flex-end}#m.o{display:flex}
+#m>div{background:var(--bg);width:100%;max-width:640px;margin:auto;border-radius:14px 14px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
+#m h3{margin:0 0 12px}label{display:block;color:var(--m);font-size:13px;margin:6px 2px}.ck{display:flex;gap:8px;align-items:center;color:var(--iv);font-size:15px}.ck input{width:20px;height:20px}
+.or{text-align:center;color:var(--m);margin:8px 0;font-size:13px}.em{text-align:center;color:var(--m);padding:22px 0}
+#tt{position:fixed;top:calc(70px + env(safe-area-inset-top));inset-inline:14px;background:var(--br);color:#241a05;border-radius:10px;padding:12px 14px;font-weight:700;z-index:30;display:none}
+</style></head><body>
+<header><div class="logo">شید<small>آرایشگاه مردانه</small></div><button class="ic" onclick="cfg()">تنظیمات</button></header>
+<div id="tt"></div><div id="v"></div>
+<nav><button onclick="go('day')" id="n1">نوبت‌ها</button><button onclick="go('cal')" id="n2">تقویم</button><button onclick="go('cus')" id="n3">مشتری‌ها</button></nav>
+<div id="m" onclick="if(event.target==this)X()"><div id="mb"></div></div>
+<script>
+// ---- تبدیل تاریخ شمسی (الگوریتم jalaali-js) ----
+const dv=(a,b)=>~~(a/b),md=(a,b)=>a-~~(a/b)*b,BR=[-61,9,38,199,426,686,756,818,1111,1181,1210,1635,2060,2097,2192,2262,2324,2394,2456,3178];
+function jalCal(jy){let gy=jy+621,lj=-14,jp=BR[0],jm,jump,i;for(i=1;i<BR.length;i++){jm=BR[i];jump=jm-jp;if(jy<jm)break;lj+=dv(jump,33)*8+dv(md(jump,33),4);jp=jm}
+let n=jy-jp;lj+=dv(n,33)*8+dv(md(n,33)+3,4);if(md(jump,33)===4&&jump-n===4)lj++;let lg=dv(gy,4)-dv((dv(gy,100)+1)*3,4)-150,march=20+lj-lg;
+if(jump-n<6)n=n-jump+dv(jump+4,33)*33;let leap=md(md(n+1,33)-1,4);if(leap===-1)leap=4;return{leap,gy,march}}
+const g2d=(y,m,d)=>dv((y+dv(m-8,6)+100100)*1461,4)+dv(153*md(m+9,12)+2,5)+d-34840408-dv(dv(y+100100+dv(m-8,6),100)*3,4)+752;
+function d2g(j){let x=4*j+139361631;x+=dv(dv(4*j+183187720,146097)*3,4)*4-3908;let i=dv(md(x,1461),4)*5+308,d=dv(md(i,153),5)+1,m=md(dv(i,153),12)+1;return[dv(x,1461)-100100+dv(8-m,6),m,d]}
+const j2d=(y,m,d)=>{let r=jalCal(y);return g2d(r.gy,3,r.march)+(m-1)*31-dv(m,7)*(m-7)+d-1};
+function d2j(j){let gy=d2g(j)[0],jy=gy-621,r=jalCal(jy),k=j-g2d(gy,3,r.march),jm,jd;
+if(k>=0){if(k<=185)return[jy,1+dv(k,31),md(k,31)+1];k-=186}else{jy--;k+=179;if(r.leap===1)k++}return[jy,7+dv(k,30),md(k,30)+1]}
+// ---- ابزار ----
+const $=s=>document.querySelector(s),FA='۰۱۲۳۴۵۶۷۸۹',fa=s=>String(s).replace(/\d/g,d=>FA[d]);
+const unfa=s=>String(s).replace(/[۰-۹]/g,d=>FA.indexOf(d)).replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632);
+const nz=s=>unfa(s).replace(/ي/g,'ی').replace(/ك/g,'ک').trim(),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const MN=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'],WD=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
+let DB;try{DB=JSON.parse(localStorage.shid)}catch(e){}DB=DB||{c:[],a:[],days:20};
+const save=()=>localStorage.shid=JSON.stringify(DB),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const today=()=>{const n=new Date();return g2d(n.getFullYear(),n.getMonth()+1,n.getDate())};
+const isEs=d=>d2j(d)[1]==12;
+const slots=d=>{const e=isEs(d),s=e?420:570;return Array.from({length:e?24:16},(_,i)=>s+i*45)}; // اسفند: ۷:۰۰ تا ۱ بامداد
+const tf=t=>fa(String(Math.floor(t/60)%24).padStart(2,'0')+':'+String(t%60).padStart(2,'0'));
+const df=d=>{const[y,m,x]=d2j(d);return fa(x)+' '+MN[m-1]+' '+fa(y)},wd=d=>WD[(d+2)%7];
+const cust=id=>DB.c.find(c=>c.id==id)||{f:'؟',l:'',p:''},nm=c=>(c.f+' '+c.l).trim(),apt=id=>DB.a.find(a=>a.id==id);
+const ts=a=>{const[y,m,d]=d2g(a.d);return new Date(y,m-1,d).getTime()+a.t*6e4};
+const money=n=>fa((+n||0).toLocaleString('en'))+' تومان';
+const jdm=(y,m)=>m<=6?31:m<=11?30:jalCal(y).leap===0?30:29;
+const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
+function toast(s){const t=$('#tt');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',6000)}
+const M=h=>{$('#mb').innerHTML=h;$('#m').classList.add('o')},X=()=>$('#m').classList.remove('o');
+// ---- پیامک (فقط باز می‌شود؛ دکمه ارسال را خود شما می‌زنید) ----
+const TP=['{نام} عزیز، نوبت شما در آرایشگاه شید برای {روز} {تاریخ} ساعت {ساعت} ثبت شد. منتظر شما هستیم.','{نام} عزیز، نوبت بعدی شما در آرایشگاه شید برای {روز} {تاریخ} ساعت {ساعت} رزرو شد. منتظر شما هستیم.'];
+const fill=(t,a)=>{const c=cust(a.cid);return t.replace(/\{نام\}/g,c.f).replace(/\{فامیل\}/g,c.l).replace(/\{روز\}/g,wd(a.d)).replace(/\{تاریخ\}/g,df(a.d)).replace(/\{ساعت\}/g,tf(a.t))};
+function sms(id,next){const a=apt(id),c=cust(a.cid),i=next?1:0;
+const msg=fill((DB.t&&DB.t[i])||TP[i],a);
+location.href='sms:'+c.p+(ios?'&':'?')+'body='+encodeURIComponent(msg)}
+function offer(id,next){const a=apt(id);M(`<h3>${next?'نوبت بعدی رزرو شد':'نوبت ثبت شد'} ✓</h3><p>${esc(nm(cust(a.cid)))}<br>${wd(a.d)} ${df(a.d)} — ساعت ${tf(a.t)}</p><button class="pri" onclick="X();sms('${id}',${next?1:0})">ارسال پیامک به مشتری</button><button class="sec" onclick="X()">بعداً</button>`)}
+// ---- نمایش ----
+let tab='day',cd=today(),cy,cm;[cy,cm]=d2j(cd);
+const go=t=>{tab=t;R();scrollTo(0,0)};
+function R(){$('#v').innerHTML=tab=='day'?vDay():tab=='cal'?vCal():vCus();['day','cal','cus'].forEach((k,i)=>$('#n'+(i+1)).className=k==tab?'on':'')}
+function vDay(){const A=DB.a.filter(a=>a.d==cd),inc=A.reduce((s,a)=>s+(a.st=='came'?+a.fee||0:0),0),T=today();
+let h=`<div class="dn"><button class="ic" onclick="cd--;R()">›</button><div><b>${wd(cd)} ${df(cd)}</b><small>${isEs(cd)?'اسفند: ۷:۰۰ تا ۱ بامداد':'۹:۳۰ تا ۲۲:۰۰'}</small>${cd!=T?'<br><button class="tb" onclick="cd=today();R()">امروز</button>':''}</div><button class="ic" onclick="cd++;R()">‹</button></div>
+<div class="st"><div><b>${fa(A.length)}</b><small>نوبت</small></div><div><b>${fa(A.filter(a=>a.st=='came').length)}</b><small>آمده</small></div><div class="inc"><b>${money(inc)}</b><small>درآمد این روز</small></div></div>`;
+return h+slots(cd).map(t=>{const a=A.find(x=>x.t==t);if(!a)return`<div class="s free" onclick="book(${t})"><b>${tf(t)}</b><span>خالی — رزرو</span></div>`;
+const c=cust(a.cid);return`<div class="s ${a.st}"><b>${tf(t)}</b><div class="i"><strong>${esc(nm(c))}${a.auto?' (خودکار)':''}</strong><small>${fa(esc(c.p))}</small>${a.st=='came'?`<em>${money(a.fee)}</em>`:''}</div>
+<div class="bt"><button class="${a.st=='came'?'on a':''}" onclick="came('${a.id}')">آمد</button><button class="${a.st=='no'?'on n':''}" onclick="no('${a.id}')">نیامد</button><button onclick="sms('${a.id}')">پیامک</button><button onclick="del('${a.id}')">حذف</button></div></div>`}).join('')}
+function vCal(){const n=jdm(cy,cm),f=j2d(cy,cm,1),off=(f+2)%7,T=today();let inc=0,cnt={};
+DB.a.forEach(a=>{if(a.d>=f&&a.d<f+n){cnt[a.d]=(cnt[a.d]||0)+1;if(a.st=='came')inc+=+a.fee||0}});
+let h=`<div class="dn"><button class="ic" onclick="cm--;if(cm<1){cm=12;cy--}R()">›</button><div><b>${MN[cm-1]} ${fa(cy)}</b><small>درآمد ماه: ${money(inc)}</small></div><button class="ic" onclick="cm++;if(cm>12){cm=1;cy++}R()">‹</button></div><div class="cal">`;
+h+=['ش','ی','د','س','چ','پ','ج'].map(x=>`<i>${x}</i>`).join('')+'<span></span>'.repeat(off);
+for(let i=0;i<n;i++){const d=f+i;h+=`<button class="${d==T?'t':''} ${cnt[d]?'h':''} ${(d+2)%7==6?'f':''}" onclick="cd=${d};go('day')">${fa(i+1)}${cnt[d]?`<u>${fa(cnt[d])}</u>`:''}</button>`}
+h+='</div><button class="sec" onclick="[cy,cm]=d2j(today());R()">برو به ماه جاری</button><h4>نوبت‌های آینده</h4>';
+const u=DB.a.filter(a=>ts(a)>=Date.now()-36e5&&a.st=='wait').sort((a,b)=>ts(a)-ts(b)).slice(0,25);
+return h+(u.length?u.map(a=>`<div class="s wait" onclick="cd=${a.d};go('day')"><b>${tf(a.t)}</b><div class="i"><strong>${esc(nm(cust(a.cid)))}${a.auto?' (خودکار)':''}</strong><small>${wd(a.d)} ${df(a.d)}</small></div></div>`).join(''):'<div class="em">نوبت آینده‌ای ثبت نشده</div>')}
+let qs='';
+function vCus(){const L=DB.c.filter(c=>nz(nm(c)+' '+c.p).includes(nz(qs)));
+const T=DB.t||TP;return`<button class="pri" style="margin:0 0 10px" onclick="cf()">مشتری جدید</button><details><summary>متن پیامک‌ها</summary><label>متن ۱ — ثبت نوبت</label><textarea class="q" id="t0" rows="3" oninput="stp()">${esc(T[0])}</textarea><label>متن ۲ — نوبت بعدی (رزرو خودکار)</label><textarea class="q" id="t1" rows="3" oninput="stp()">${esc(T[1])}</textarea><small>به‌جای این کلمه‌ها اطلاعات مشتری قرار می‌گیرد: {نام} {فامیل} {روز} {تاریخ} {ساعت}</small><button class="sec" onclick="DB.t=0;save();R()">بازگشت به متن پیش‌فرض</button></details><input class="q" placeholder="جستجوی نام یا شماره…" value="${esc(qs)}" oninput="qs=this.value;vl()"><div id="cl">${cl(L)}</div>`}
+const cl=L=>L.length?L.map(c=>`<div class="s"><div class="i"><strong>${esc(nm(c))}</strong><small>${fa(esc(c.p))} — ${fa(DB.a.filter(a=>a.cid==c.id&&a.st=='came').length)} بار آمده</small></div><div class="bt"><a href="tel:${esc(c.p)}">تماس</a><button onclick="cf('${c.id}')">ویرایش</button><button onclick="dc('${c.id}')">حذف</button></div></div>`).join(''):'<div class="em">مشتری‌ای پیدا نشد. با دکمه بالا اضافه کنید.</div>';
+const stp=()=>{DB.t=[$('#t0').value,$('#t1').value];save()};
+const vl=()=>$('#cl').innerHTML=cl(DB.c.filter(c=>nz(nm(c)+' '+c.p).includes(nz(qs))));
+// ---- مشتری ----
+function cf(id){const c=id?cust(id):{f:'',l:'',p:''};M(`<h3>${id?'ویرایش':'افزودن'} مشتری</h3><input class="q" id="f" placeholder="نام" value="${esc(c.f)}"><input class="q" id="l" placeholder="نام خانوادگی" value="${esc(c.l)}"><input class="q" id="p" inputmode="tel" placeholder="شماره تماس (مثلاً ۰۹۱۲…)" value="${esc(c.p)}"><button class="pri" onclick="sc('${id||''}')">ذخیره</button>`)}
+function sc(id){const f=$('#f').value.trim(),l=$('#l').value.trim(),p=unfa($('#p').value).replace(/\D/g,'');if(!f||!p)return toast('نام و شماره تماس را وارد کنید');
+if(id)Object.assign(cust(id),{f,l,p});else DB.c.push({id:uid(),f,l,p});save();X();R()}
+function dc(id){if(!confirm('این مشتری و همه نوبت‌هایش حذف شود؟'))return;DB.c=DB.c.filter(c=>c.id!=id);DB.a=DB.a.filter(a=>a.cid!=id);save();R()}
+// ---- نوبت ----
+function book(t){M(`<h3>نوبت ${tf(t)} — ${df(cd)}</h3><input class="q" id="bs" placeholder="جستجوی مشتری با نام یا شماره…" oninput="bsr()" autocomplete="off"><input type="hidden" id="bc"><div id="br"></div><div class="or">مشتری جدید است؟ اطلاعاتش را بنویسید</div><input class="q" id="nf" placeholder="نام"><input class="q" id="nl" placeholder="نام خانوادگی"><input class="q" id="np" inputmode="tel" placeholder="شماره تماس"><button class="pri" onclick="ok(${t})">ثبت نوبت</button>`);setTimeout(()=>$('#bs').focus(),80)}
+function bsr(){$('#bc').value='';const q=nz($('#bs').value);if(!q)return $('#br').innerHTML='';const L=DB.c.filter(c=>nz(nm(c)+' '+c.p).includes(q)).slice(0,8);
+$('#br').innerHTML=L.length?L.map(c=>`<div class="s free" style="color:var(--iv)" onclick="pk('${c.id}')"><div class="i"><strong>${esc(nm(c))}</strong><small>${fa(esc(c.p))}</small></div></div>`).join(''):'<div class="em" style="padding:8px">مشتری‌ای پیدا نشد</div>'}
+function pk(id){$('#bc').value=id;$('#bs').value=nm(cust(id));$('#br').innerHTML='<div class="s came"><div class="i"><strong>'+esc(nm(cust(id)))+'</strong><small>'+fa(esc(cust(id).p))+' — انتخاب شد</small></div></div>'}
+function ok(t){let cid=$('#bc').value;if(!cid){const f=$('#nf').value.trim(),l=$('#nl').value.trim(),p=unfa($('#np').value).replace(/\D/g,'');if(!f||!p)return toast('مشتری را انتخاب کنید یا نام و شماره را بنویسید');cid=uid();DB.c.push({id:cid,f,l,p})}
+const a={id:uid(),cid,d:cd,t,st:'wait',fee:0};DB.a.push(a);save();R();offer(a.id,0)}
+function del(id){if(!confirm('این نوبت حذف شود؟'))return;DB.a=DB.a.filter(a=>a.id!=id);save();R()}
+function no(id){const a=apt(id);undo(a);a.st=a.st=='no'?'wait':'no';a.fee=0;save();R()}
+function undo(a){const n=a.next&&apt(a.next);if(n&&n.st=='wait')DB.a=DB.a.filter(x=>x.id!=n.id);a.next=0}
+function came(id){const a=apt(id);if(a.st=='came'){undo(a);a.st='wait';a.fee=0;save();return R()}
+M(`<h3>${esc(nm(cust(a.cid)))} آمد</h3><label>مبلغ دریافتی (تومان)</label><input class="q" id="fee" inputmode="numeric" placeholder="مثلاً ۲۵۰۰۰۰"><label class="ck"><input type="checkbox" id="rb" checked> رزرو خودکار نوبت بعدی</label><label>چند روز بعد؟</label><input class="q" id="rd" inputmode="numeric" value="${fa(DB.days)}"><button class="pri" onclick="okc('${id}')">ثبت</button>`)}
+function okc(id){const a=apt(id);a.fee=+unfa($('#fee').value).replace(/\D/g,'')||0;a.st='came';let nid=0;
+if($('#rb').checked){const days=+unfa($('#rd').value)||20,d=a.d+days,S=slots(d),fr=S.filter(t=>!DB.a.some(x=>x.d==d&&x.t==t));DB.days=days;
+if(fr.length){const t=fr.sort((x,y)=>Math.abs(x-a.t)-Math.abs(y-a.t))[0],n={id:uid(),cid:a.cid,d,t,st:'wait',fee:0,auto:1};DB.a.push(n);a.next=nid=n.id}else toast('روز هدف پر است؛ نوبت بعدی ثبت نشد')}
+save();R();nid?offer(nid,1):X()}
+// ---- یادآوری ۱۵ دقیقه قبل ----
+function ping(a,min){const b=`${nm(cust(a.cid))} ${min>0?fa(min)+' دقیقه دیگر':'همین الان'} می‌آید (${tf(a.t)})`;toast(b);navigator.vibrate&&navigator.vibrate([250,120,250]);
+if(window.Notification&&Notification.permission=='granted'){const o={body:b,icon:$('#ai').href,tag:a.id};navigator.serviceWorker&&navigator.serviceWorker.ready.then(r=>r.showNotification('شید ✂',o)).catch(()=>new Notification('شید ✂',o))||(!navigator.serviceWorker&&new Notification('شید ✂',o))}}
+function chk(){const n=Date.now();DB.a.forEach(a=>{if(a.st=='wait'&&!a.n){const d=ts(a)-n;if(d<=9e5&&d>-6e5){a.n=1;save();ping(a,Math.max(0,Math.round(d/6e4)))}}})}
+setInterval(chk,15000);document.addEventListener('visibilitychange',chk);
+// ---- تنظیمات و پشتیبان ----
+function cfg(){M(`<h3>تنظیمات</h3><button class="pri" style="margin:0 0 8px;background:var(--blue)" onclick="notif()">فعال‌سازی اعلان یادآوری</button><button class="sec" onclick="bk()">ذخیره فایل پشتیبان</button><button class="sec" onclick="$('#imp').click()">بازیابی از فایل پشتیبان</button><input id="imp" type="file" accept=".json" hidden onchange="rs(this.files[0])"><p style="color:var(--m);font-size:13px;line-height:1.9">اعلان ۱۵ دقیقه‌ای زمانی کار می‌کند که برنامه باز باشد (یا در پس‌زمینه زنده بماند). اطلاعات هر گوشی جداست؛ برای انتقال بین دو گوشی از فایل پشتیبان استفاده کنید.</p>`)}
+function notif(){if(!window.Notification)return toast('این مرورگر اعلان را پشتیبانی نمی‌کند (در آیفون ابتدا برنامه را به صفحه اصلی اضافه کنید)');Notification.requestPermission().then(p=>toast(p=='granted'?'اعلان فعال شد ✓':'اجازه اعلان داده نشد'))}
+function bk(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(DB)],{type:'application/json'}));a.download='shid-backup-'+d2j(today()).join('-')+'.json';a.click()}
+function rs(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.c)||!Array.isArray(d.a))throw 0;if(!confirm('اطلاعات فعلی با فایل پشتیبان جایگزین شود؟'))return;DB=d;save();X();R();toast('بازیابی شد ✓')}catch(e){toast('فایل پشتیبان معتبر نیست')}};r.readAsText(f)}
+// ---- آیکن و آفلاین ----
+(()=>{const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d');x.fillStyle='#101a33';x.fillRect(0,0,180,180);
+['#d64045','#f4efe6','#4a7fd4'].forEach((k,i)=>{x.fillStyle=k;x.fillRect(0,150+i*10,180,10)});
+x.fillStyle='#dba948';x.font='bold 84px Tahoma';x.textAlign='center';x.fillText('شید',90,112);$('#ai').href=c.toDataURL()})();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
+R();chk();
+</script></body></html>
