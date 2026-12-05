@@ -106,7 +106,7 @@ return`<div class="wk">${[0,1,2,3,4,5,6].map(i=>{const d=ws+i,n=DB.a.filter(a=>a
 <div class="act"><button class="y" onclick="vm()">ثبت نوبت با صدا</button><button class="o" onclick="wh()">ساعت کاری</button></div>
 ${tm.length?`<div class="rm"><b>یادآوری فردا — ${fa(tm.length)} نفر</b>${tm.map(a=>`<div class="row"><span>${tf(a.t)}</span><span class="i">${esc(nm(cust(a.cid)))}</span><button onclick="rem('${a.id}')">${a.r?'ارسال شد ✓':'پیامک یادآوری'}</button></div>`).join('')}</div>`:''}
 ${S.length?S.map(t=>{const a=A.find(x=>x.t==t);if(!a)return`<div class="s free" onclick="book(${t})"><b>${tf(t)}</b><span>خالی — رزرو</span></div>`;
-const c=cust(a.cid);return`<div class="s ${a.st}"><b>${tf(t)}</b><div class="i"><strong>${esc(nm(c))}${a.auto?' (خودکار)':''}</strong><small>${fa(esc(c.p))}</small>${a.st=='came'?`<em>آمد — ${money(a.fee)}</em>`:''}</div>
+const c=cust(a.cid);return`<div class="s ${a.st}"><b>${tf(t)}</b><div class="i"><strong>${esc(nm(c))}${a.auto?' (خودکار)':''}</strong><small>${fa(esc(c.p))}</small>${a.st=='came'?`<em>آمد — ${money(a.fee)}</em>${a.sv&&a.sv.length?`<em>${esc(a.sv.join('، '))}</em>`:''}`:''}</div>
 <div class="bt"><button class="${a.st=='came'?'on a':''}" onclick="came('${a.id}')">آمد</button><button class="${a.st=='no'?'on n':''}" onclick="no('${a.id}')">نیامد</button><button onclick="sms('${a.id}')">پیامک</button><button onclick="del('${a.id}')">حذف</button></div></div>`}).join(''):'<div class="em">این روز تعطیل است</div>'}`}
 function vCal(){const n=jdm(cy,cm),f=j2d(cy,cm,1),off=(f+2)%7,T=today();let inc=0,cnt={};
 DB.a.forEach(a=>{if(a.d>=f&&a.d<f+n){cnt[a.d]=(cnt[a.d]||0)+1;if(a.st=='came')inc+=+a.fee||0}});
@@ -135,11 +135,12 @@ function pk(id){$('#bc').value=id;$('#bs').value=nm(cust(id));$('#br').innerHTML
 function ok(t){let cid=$('#bc').value;if(!cid){const f=$('#nf').value.trim(),l=$('#nl').value.trim(),p=unfa($('#np').value).replace(/\D/g,'');if(!f||!p)return toast('مشتری را انتخاب کنید یا نام و شماره را بنویسید');cid=uid();DB.c.push({id:cid,f,l,p})}
 const a={id:uid(),cid,d:cd,t,st:'wait',fee:0};DB.a.push(a);save();R();offer(a.id,0)}
 function del(id){if(!confirm('این نوبت حذف شود؟'))return;DB.a=DB.a.filter(a=>a.id!=id);save();R()}
-function no(id){const a=apt(id);undo(a);a.st=a.st=='no'?'wait':'no';a.fee=0;save();R()}
+function no(id){const a=apt(id);undo(a);a.st=a.st=='no'?'wait':'no';a.fee=0;a.sv=[];save();R()}
 function undo(a){const n=a.next&&apt(a.next);if(n&&n.st=='wait')DB.a=DB.a.filter(x=>x.id!=n.id);a.next=0}
-function came(id){const a=apt(id);if(a.st=='came'){undo(a);a.st='wait';a.fee=0;save();return R()}
-M(`<h3>${esc(nm(cust(a.cid)))} آمد</h3><label>مبلغ دریافتی (تومان)</label><input class="q" id="fee" inputmode="numeric" placeholder="مثلاً ۲۵۰۰۰۰"><label class="ck"><input type="checkbox" id="rb" checked> رزرو خودکار نوبت بعدی</label><label>چند روز بعد؟</label><input class="q" id="rd" inputmode="numeric" value="${fa(DB.days)}"><button class="pri" onclick="okc('${id}')">ثبت</button>`)}
-function okc(id){const a=apt(id);a.fee=+unfa($('#fee').value).replace(/\D/g,'')||0;a.st='came';let nid=0;
+const SV=['اصلاح سر','اصلاح صورت','شست و شو','خدمات پوستی'];
+function came(id){const a=apt(id);if(a.st=='came'){undo(a);a.st='wait';a.fee=0;a.sv=[];save();return R()}
+M(`<h3>${esc(nm(cust(a.cid)))} آمد</h3><label>خدمات انجام‌شده</label>${SV.map(x=>`<label class="ck" style="padding:6px 0"><input type="checkbox" class="sv" value="${x}"> ${x}</label>`).join('')}<label>مبلغ دریافتی (تومان)</label><input class="q" id="fee" inputmode="numeric" placeholder="مثلاً ۲۵۰۰۰۰"><label class="ck"><input type="checkbox" id="rb" checked> رزرو خودکار نوبت بعدی</label><label>چند روز بعد؟</label><input class="q" id="rd" inputmode="numeric" value="${fa(DB.days)}"><button class="pri" onclick="okc('${id}')">ثبت</button>`)}
+function okc(id){const a=apt(id);a.fee=+unfa($('#fee').value).replace(/\D/g,'')||0;a.st='came';a.sv=[...document.querySelectorAll('.sv:checked')].map(x=>x.value);let nid=0;
 if($('#rb').checked){const days=+unfa($('#rd').value)||20,d=a.d+days,S=slots(d),fr=S.filter(t=>!DB.a.some(x=>x.d==d&&x.t==t));DB.days=days;
 if(fr.length){const t=fr.sort((x,y)=>Math.abs(x-a.t)-Math.abs(y-a.t))[0],n={id:uid(),cid:a.cid,d,t,st:'wait',fee:0,auto:1};DB.a.push(n);a.next=nid=n.id}else toast('روز هدف پر است؛ نوبت بعدی ثبت نشد')}
 save();R();nid?offer(nid,1):X()}
@@ -154,8 +155,11 @@ D.forEach(d=>rs?delete DB.h[d]:DB.h[d]=h);save();X();R()}
 const NW={صفر:0,یک:1,دو:2,سه:3,چهار:4,پنج:5,شش:6,شیش:6,هفت:7,هشت:8,نه:9,ده:10,یازده:11,دوازده:12,سیزده:13,چهارده:14,پانزده:15,شانزده:16,هفده:17,هجده:18,نوزده:19,بیست:20,سی:30,چهل:40,پنجاه:50},nn=w=>{w=unfa(w||'');return/^\d+$/.test(w)?+w:NW[w]};
 let V={};
 function vm(){M(`<h3>ثبت نوبت با صدا</h3><button class="mic" id="mc" onclick="mic()">بگو</button><textarea class="q" id="vx" rows="2" placeholder="مثلاً: سینا رضوانی سه‌شنبه ساعت ۹"></textarea><button class="pri" onclick="vgo()">تحلیل</button><p style="color:var(--m);font-size:14px;line-height:1.9">اگر دکمه بگو کار نکرد، روی کادر بزنید و از میکروفون کیبورد گوشی استفاده کنید.</p>`)}
+const ER={'not-allowed':'اجازه میکروفون داده نشده؛ در تنظیمات گوشی برای Chrome یا این برنامه میکروفون را مجاز کنید','service-not-allowed':'تشخیص صدا در این حالت مجاز نیست؛ آدرس سایت را در خود Chrome باز کنید','network':'به سرور تشخیص صدا (گوگل) نمی‌رسد؛ ممکن است در شبکه شما بسته باشد','no-speech':'صدایی شنیده نشد؛ نزدیک‌تر بگویید و دوباره بزنید','audio-capture':'میکروفون پیدا نشد','language-not-supported':'زبان فارسی در این مرورگر پشتیبانی نمی‌شود'};
 function mic(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return toast('تشخیص صدا در این مرورگر نیست؛ از میکروفون کیبورد استفاده کنید');
-const r=new R();r.lang='fa-IR';$('#mc').textContent='می‌شنوم…';r.onresult=e=>{$('#vx').value=e.results[0][0].transcript;vgo()};r.onerror=()=>toast('تشخیص صدا کار نکرد (اینترنت لازم است)');r.onend=()=>{const b=$('#mc');if(b)b.textContent='بگو'};r.start()}
+const r=new R();r.lang='fa-IR';r.interimResults=false;r.maxAlternatives=1;$('#mc').textContent='می‌شنوم…';
+r.onresult=e=>{$('#vx').value=e.results[0][0].transcript;vgo()};r.onerror=e=>toast((ER[e.error]||'خطا: '+e.error)+' ('+e.error+')');
+r.onend=()=>{const b=$('#mc');if(b)b.textContent='بگو'};try{r.start()}catch(e){toast('شروع ضبط ممکن نشد: '+e.message)}}
 function vgo(){let t=nz($('#vx').value).replace(/[،,.؟?!]/g,' '),d=null;const T=today(),W=[[/پس[\s\u200c]*فردا/,T+2],[/فردا/,T+1],[/امروز/,T]];
 [[/یک[\s\u200c]*شنبه/,1],[/دو[\s\u200c]*شنبه/,2],[/(سه|س)[\s\u200c]*شنبه/,3],[/چهار[\s\u200c]*شنبه/,4],[/پنج[\s\u200c]*شنبه/,5],[/جمعه/,6],[/شنبه/,0]].forEach(([r,i])=>W.push([r,T+((i-(T+2)%7+7)%7)]));
 for(const[r,v]of W)if(r.test(t)){d=v;t=t.replace(r,' ');break}
