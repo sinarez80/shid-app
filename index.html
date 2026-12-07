@@ -143,12 +143,16 @@ function del(id){if(!confirm('این نوبت حذف شود؟'))return;DB.a=DB.a
 function no(id){const a=apt(id);undo(a);a.st=a.st=='no'?'wait':'no';a.fee=0;a.sv=[];save();R()}
 function undo(a){const n=a.next&&apt(a.next);if(n&&n.st=='wait')DB.a=DB.a.filter(x=>x.id!=n.id);a.next=0}
 function cm3(el){const n=+unfa(el.value).replace(/\D/g,'');el.value=n?fa(n.toLocaleString('en')):'';const m=Math.floor(n/1e6),k=Math.floor(n%1e6/1e3),r=n%1e3,p=[];if(m)p.push(fa(m)+' میلیون');if(k)p.push(fa(k)+' هزار');if(r)p.push(fa(r));$('#fw').textContent=n?p.join(' و ')+' تومان':''}
+let CA=null;
+function rt(){const a=apt(CA),days=+unfa($('#rd').value)||0,d=a.d+days,sel=$('#rtm'),keep=sel.value===''?null:+sel.value,fr=slots(d).filter(t=>!DB.a.some(x=>x.d==d&&x.t==t));
+$('#rdt').textContent=days?wd(d)+' '+df(d):'';const def=fr.includes(keep)?keep:[...fr].sort((x,y)=>Math.abs(x-a.t)-Math.abs(y-a.t))[0];
+sel.innerHTML=fr.length?fr.map(t=>`<option value="${t}" ${t==def?'selected':''}>${tf(t)}</option>`).join(''):'<option value="">این روز ساعت خالی ندارد</option>'}
 const SV=['اصلاح سر','اصلاح صورت','شست و شو','خدمات پوستی'];
 function came(id){const a=apt(id);if(a.st=='came'){undo(a);a.st='wait';a.fee=0;a.sv=[];save();return R()}
-M(`<h3>${esc(nm(cust(a.cid)))} آمد</h3><label>خدمات انجام‌شده</label>${SV.map(x=>`<label class="ck" style="padding:6px 0"><input type="checkbox" class="sv" value="${x}"> ${x}</label>`).join('')}<label>مبلغ دریافتی (تومان)</label><input class="q" id="fee" inputmode="numeric" placeholder="مثلاً ۲۵۰,۰۰۰" oninput="cm3(this)" autocomplete="off"><div class="fw" id="fw"></div><label class="ck"><input type="checkbox" id="rb" checked> رزرو خودکار نوبت بعدی</label><label>چند روز بعد؟</label><input class="q" id="rd" inputmode="numeric" value="${fa(DB.days)}"><button class="pri" onclick="okc('${id}')">ثبت</button>`)}
+M(`<h3>${esc(nm(cust(a.cid)))} آمد</h3><label>خدمات انجام‌شده</label>${SV.map(x=>`<label class="ck" style="padding:6px 0"><input type="checkbox" class="sv" value="${x}"> ${x}</label>`).join('')}<label>مبلغ دریافتی (تومان)</label><input class="q" id="fee" inputmode="numeric" placeholder="مثلاً ۲۵۰,۰۰۰" oninput="cm3(this)" autocomplete="off"><div class="fw" id="fw"></div><label class="ck"><input type="checkbox" id="rb" checked onchange="$('#rbx').style.display=this.checked?'':'none'"> رزرو خودکار نوبت بعدی</label><div id="rbx"><label>چند روز بعد؟</label><input class="q" id="rd" inputmode="numeric" value="${fa(DB.days)}" oninput="rt()"><div class="fw" id="rdt"></div><label>ساعت نوبت بعدی</label><select class="q" id="rtm"></select></div><button class="pri" onclick="okc('${id}')">ثبت</button>`);CA=id;rt()}
 function okc(id){const a=apt(id);a.fee=+unfa($('#fee').value).replace(/\D/g,'')||0;a.st='came';a.sv=[...document.querySelectorAll('.sv:checked')].map(x=>x.value);let nid=0;
 if($('#rb').checked){const days=+unfa($('#rd').value)||20,d=a.d+days,S=slots(d),fr=S.filter(t=>!DB.a.some(x=>x.d==d&&x.t==t));DB.days=days;
-if(fr.length){const t=fr.sort((x,y)=>Math.abs(x-a.t)-Math.abs(y-a.t))[0],n={id:uid(),cid:a.cid,d,t,st:'wait',fee:0,auto:1};DB.a.push(n);a.next=nid=n.id}else toast('روز هدف پر است؛ نوبت بعدی ثبت نشد')}
+if(fr.length){const sv=$('#rtm').value,t=sv!==''&&fr.includes(+sv)?+sv:fr.sort((x,y)=>Math.abs(x-a.t)-Math.abs(y-a.t))[0],n={id:uid(),cid:a.cid,d,t,st:'wait',fee:0,auto:1};DB.a.push(n);a.next=nid=n.id}else toast('روز هدف پر است؛ نوبت بعدی ثبت نشد')}
 save();R();nid?offer(nid,1):X()}
 // ---- ساعت کاری، یادآوری، صدا ----
 function rem(id){apt(id).r=1;save();R();sms(id,2)}
